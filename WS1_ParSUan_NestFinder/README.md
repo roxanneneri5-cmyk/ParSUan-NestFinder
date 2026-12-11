@@ -1,39 +1,62 @@
-# ParSUan NestFinder – A Full-Stack CRUD Web Application
+# ParSUan NestFinder
 
-## Project Description and Purpose
+### A Full-Stack CRUD Web Application
 
-ParSUan NestFinder is a student project for managing property listings near Partido State University – Goa Campus. Its current web application provides a React interface for viewing, searching, filtering, adding, editing, and deleting property records through an Express API backed by PostgreSQL.
+**ParSUan NestFinder** is a web-based property listing management system developed for the Partido State University – Goa Campus community. It allows users to view, search, filter, add, edit, and delete property listings through a React frontend connected to a Node.js and Express REST API and a Supabase PostgreSQL database.
 
-The database design covers a larger accommodation platform, but the currently implemented API manages the `properties` table and provides read-only owner and campus lookups. Student/owner authentication, room management, inquiries, favorites, reviews, and other features described in the broader project brief are not implemented by the current API.
+The project focuses on the `properties` table from the original ParSUan NestFinder database project. Supporting tables such as `owners` and `campuses` provide lookup information for property records.
+
+## Live Application
+
+- **Frontend:** [https://par-s-uan-nest-finder.vercel.app/](https://par-s-uan-nest-finder.vercel.app/)
+- **Backend API:** [https://par-s-uan-nest-finder-jhfn.vercel.app/](https://par-s-uan-nest-finder-jhfn.vercel.app/)
+- **Properties API:** [https://par-s-uan-nest-finder-jhfn.vercel.app/api/properties](https://par-s-uan-nest-finder-jhfn.vercel.app/api/properties)
+- **GitHub Repository:** [https://github.com/roxanneneri5-cmyk/ParSUan-NestFinder](https://github.com/roxanneneri5-cmyk/ParSUan-NestFinder)
+
+The deployed frontend communicates with the Express API, which connects to the Supabase PostgreSQL database. The application was tested using the hosted environment, including property creation, editing, deletion, searching, and filtering.
 
 ## Main Features
 
-- **Property listing:** Load property records from the API, ordered newest ID first.
-- **Search and filtering:** Search names, addresses, and landmark directions; filter by status, gender policy, and owner.
-- **Property details:** View property, owner, campus, location coordinates, rules, curfew, gender policy, and description.
-- **Add property:** Submit a property form with owner and campus lookup options.
-- **Edit property:** Load an existing record into the same reusable form and submit changes.
-- **Delete with confirmation:** Confirm before deleting. The API can refuse deletion when related inquiries or stays prevent it.
-- **Client-side and server-side validation:** The browser validates form values, and the API validates them again before database writes.
-- **Loading, empty, error, and success states:** The interface displays request status, validation feedback, and operation messages.
-- **Responsive and keyboard-accessible interface:** The property table adapts for narrow screens; the app includes a skip link, visible focus styles, and focus management when navigating between pages.
+- **Property Listing:** Displays property records retrieved from the Express API.
+- **Search:** Searches property names, addresses, and landmark directions.
+- **Filtering:** Filters properties based on status, gender policy, and owner.
+- **Property Details:** Displays complete property information, including owner, campus, location, rules, curfew, gender policy, and description.
+- **Add Property:** Creates new property records using a validated form.
+- **Edit Property:** Updates existing property records using pre-filled form values.
+- **Delete Property:** Deletes property records after user confirmation. Deletion may be restricted when related inquiry or stay records exist.
+- **Form Validation:** Checks required fields and valid input in both the frontend and backend.
+- **Feedback States:** Provides loading, empty, error, validation, and success messages.
+- **Responsive Interface:** Supports desktop and mobile screen sizes, including a 360px viewport.
+- **Keyboard Accessibility:** Includes visible focus styles, labels, and keyboard navigation support.
 
 ## Technologies Used
 
-- **Frontend:** React 19, React DOM, Vite 6, and `@vitejs/plugin-react`
-- **Backend:** Node.js 18 or later, Express 5, `pg`, `cors`, and `dotenv`
-- **Database:** PostgreSQL through Supabase
-- **Original database source:** MySQL 8.0.16 or later with InnoDB
-- **Tests:** Node.js built-in test runner (`node --test`)
+| Area                  | Technology                            |
+| --------------------- | ------------------------------------- |
+| Frontend              | React 19                              |
+| Build Tool            | Vite 6                                |
+| Backend               | Node.js and Express 5                 |
+| Database              | PostgreSQL                            |
+| Database Hosting      | Supabase                              |
+| Database Driver       | `pg`                                  |
+| API Communication     | REST API and JSON                     |
+| Cross-Origin Requests | CORS                                  |
+| Environment Variables | dotenv and Vite environment variables |
+| Testing               | Node.js built-in test runner          |
+| Frontend Hosting      | Vercel                                |
+| Backend Hosting       | Vercel                                |
+| Version Control       | Git and GitHub                        |
 
-The frontend sends requests to the Express API; it does not connect directly to Supabase.
+The React application communicates with the Express API. It does not connect directly to Supabase or use the Supabase JavaScript client library.
 
 ## Project Folder Structure
 
 ```text
 WS1_ParSUan_NestFinder/
+│
 ├── client/
-│   ├── src/main.jsx
+│   ├── src/
+│   │   └── main.jsx
 │   ├── App.jsx
 │   ├── api.js
 │   ├── router.js
@@ -41,13 +64,13 @@ WS1_ParSUan_NestFinder/
 │   ├── validation.js
 │   ├── styles.css
 │   ├── index.html
-│   ├── vite.config.js
 │   ├── components/
 │   ├── hooks/
 │   ├── pages/
 │   ├── test/
 │   ├── package.json
 │   └── package-lock.json
+│
 ├── server/
 │   ├── index.js
 │   ├── routes.js
@@ -57,180 +80,368 @@ WS1_ParSUan_NestFinder/
 │   ├── db.js
 │   ├── test/
 │   ├── .env.example
-│   ├── env.example
 │   ├── package.json
 │   └── package-lock.json
+│
 ├── database/
 │   ├── db_project.sql
 │   ├── supabase_schema.sql
-│   ├── supabase_data.sql
-│   ├── schema.sql
-│   └── seed.sql
+│   └── supabase_data.sql
+│
 ├── docs/
-├── prototype/css/
 ├── .gitignore
-└── SS*.png
+└── README.md
 ```
 
-`database/schema.sql` and `database/seed.sql` are empty in the current workspace. Use the Supabase-specific SQL files for the PostgreSQL setup. The root `SS*.png` files are screenshots of the static HTML/CSS prototype, not verified screenshots of the current React interface.
+*Note: The folder structure above describes the main project files. Check the actual repository for additional files and folders.*
 
 ## Database Information
 
-The original MySQL script creates a database named `parsuan_nestfinder` and defines 16 tables. `database/supabase_schema.sql` is the PostgreSQL conversion intended for a Supabase project. It includes PostgreSQL versions of the business-rule triggers and distance view and enables row-level security on the tables.
+The project uses the original ParSUan NestFinder database design, converted from MySQL to PostgreSQL for deployment through Supabase.
 
-The 16 tables are:
+The original database contains 16 tables:
 
-`users`, `students`, `owners`, `campuses`, `properties`, `rooms`, `inclusions`, `room_inclusions`, `property_photos`, `favorites`, `inquiries`, `stays`, `reports`, `reviews`, `review_replies`, and `notifications`.
+1. `users`
+2. `students`
+3. `owners`
+4. `campuses`
+5. `properties`
+6. `rooms`
+7. `inclusions`
+8. `room_inclusions`
+9. `property_photos`
+10. `favorites`
+11. `inquiries`
+12. `stays`
+13. `reports`
+14. `reviews`
+15. `review_replies`
+16. `notifications`
 
-The current Express API uses:
+### Major Table
 
-- `properties` for property CRUD.
-- `owners` and `campuses` for the form lookup endpoints.
-- `users` to display an owner’s name in property and owner lookup results.
+The selected major table for the Week 18 CRUD application is:
 
-The remaining schema tables belong to the broader database design; the current API does not expose CRUD routes for them.
+**`properties`**
 
-### Sample Data
+This table stores the property listing information managed by the application.
 
-`database/supabase_data.sql` inserts fictional sample records in foreign-key order. It includes the original five property records plus ten additional fictional properties, for 15 property records in total, along with related sample records. Sample password-hash values are placeholders and are not usable credentials.
+Its editable fields include:
+
+- `owner_id`
+- `campus_id`
+- `name`
+- `address`
+- `latitude`
+- `longitude`
+- `landmark_directions`
+- `rules`
+- `curfew`
+- `gender_policy`
+- `description`
+- `status`
+
+### Supporting Tables
+
+The application uses the following supporting tables for read-only lookup information:
+
+- `owners` – provides owner information for property records.
+- `campuses` – provides campus information for property records.
+- `users` – provides the owner's name through the database relationship.
+
+The current Week 18 API focuses on property CRUD. The other database tables remain part of the broader database design and are not exposed as CRUD modules in this application.
+
+### Database Files
+
+| File                           | Purpose                               |
+| ------------------------------ | ------------------------------------- |
+| `database/db_project.sql`      | Original MySQL database export        |
+| `database/supabase_schema.sql` | PostgreSQL schema for Supabase        |
+| `database/supabase_data.sql`   | Sample data for the Supabase database |
+
+The converted PostgreSQL schema includes the database tables, triggers, distance view, and row-level security configuration.
+
+The Supabase database contains 15 property records, including the original property records and additional fictional sample properties.
+
+**Important:** Do not run the seed script again on an already populated database because it uses fixed IDs and may cause duplicate-key errors.
 
 ## Database Setup Instructions
 
-1. Create or select a Supabase project and open its **SQL Editor**.
-2. Use an empty database/schema for the initial setup. `supabase_schema.sql` creates tables and other objects; run it once.
-3. Execute `database/supabase_schema.sql` and confirm it completes successfully.
-4. Only after the schema succeeds, execute `database/supabase_data.sql` to insert the sample records.
-5. Do **not** re-import the sample-data script into an already populated database. It inserts fixed IDs and can fail on duplicate keys or other constraints.
+1. Create or select a Supabase project.
+2. Open the Supabase SQL Editor.
+3. Execute `database/supabase_schema.sql` to create the PostgreSQL database structure.
+4. After the schema is successfully created, execute `database/supabase_data.sql` to insert the sample data.
+5. Verify the tables and records using the Supabase Table Editor.
 
-The original `database/db_project.sql` is for MySQL, not Supabase PostgreSQL. It contains `DROP DATABASE IF EXISTS parsuan_nestfinder`; do not run it against a database whose contents must be preserved. Use the Supabase-specific files for the PostgreSQL setup.
+The original `db_project.sql` is intended for MySQL. Use the Supabase-specific SQL files for PostgreSQL setup.
 
 ## Environment Variables
 
-The backend reads environment variables through `dotenv`. The client reads `VITE_API_URL` through Vite. Never put database credentials or other secrets in frontend variables; Vite variables are available to browser code.
+The project uses environment variables to keep database credentials and deployment configuration outside the source code.
 
-### Backend
+Never commit actual database passwords, connection strings, or secret values to GitHub.
 
-From the `server/` directory, create a local `.env` from the provided example:
+### Backend Environment Variables
 
-```powershell
-Copy-Item .env.example .env
+Create a `.env` file inside the `server/` directory using `.env.example`.
+
+```env
+DATABASE_URL=your_supabase_postgresql_connection_string
+CLIENT_URL=http://localhost:5173
+PORT=3000
 ```
 
-On macOS or Linux, use `cp .env.example .env`. Then set:
+| Variable       | Description                                               |
+| -------------- | --------------------------------------------------------- |
+| `DATABASE_URL` | Supabase PostgreSQL connection string                     |
+| `CLIENT_URL`   | Frontend origin allowed by the Express CORS configuration |
+| `PORT`         | Local backend port; defaults to 3000                      |
 
-| Variable | Purpose |
-|---|---|
-| `DATABASE_URL` | PostgreSQL connection string for the Supabase database. Use the project’s connection details; do not commit the value. |
-| `CLIENT_URL` | The single frontend origin allowed by the Express CORS configuration. The local default is `http://localhost:5173`. |
-| `PORT` | Local Express listening port. The default is `3000`; the server does not call `listen()` when `VERCEL` is set. |
+For the hosted backend, configure the corresponding environment variables in Vercel.
 
-`server/.env.example` is the dot-prefixed example used by the server’s setup message. `server/env.example` is also present, but dotenv does not load that filename automatically.
+### Frontend Environment Variable
 
-### Frontend
+The frontend uses:
 
-`client/api.js` uses `http://localhost:3000` when `VITE_API_URL` is unset. To configure a different API origin, create `client/.env.local` manually:
-
-```dotenv
+```env
 VITE_API_URL=http://localhost:3000
 ```
 
-Set this to the API origin only; the client appends `/api`. No client `.env.example` is present in the repository.
+For the deployed frontend, `VITE_API_URL` must point to the deployed backend origin.
+
+Do not place database credentials or private secrets in frontend environment variables.
 
 ## API Documentation
 
-The Express application mounts its router at `/api`. The implemented endpoints are:
+The backend uses a REST API built with Express. All API routes are mounted under `/api`.
 
-| Method | Path | Description |
-|---|---|---|
-| `GET` | `/api/properties` | List properties. Optional query parameters: `q`, `status`, `gender_policy`, and `owner_id`. Search covers property name, address, and landmark directions. |
-| `GET` | `/api/properties/:id` | Retrieve one property by ID. |
-| `POST` | `/api/properties` | Create a property from a validated JSON body. Returns `201` and the created record. |
-| `PUT` | `/api/properties/:id` | Replace the editable property fields with a validated JSON body. |
-| `DELETE` | `/api/properties/:id` | Delete a property. Returns `204` on success; related inquiries or stays can block deletion. |
-| `GET` | `/api/owners` | List owner IDs, names, and verification statuses for lookups. |
-| `GET` | `/api/campuses` | List campus IDs and names for lookups. |
+### Property CRUD Routes
 
-The property JSON fields are `owner_id`, `campus_id`, `name`, `address`, `latitude`, `longitude`, `landmark_directions`, `rules`, `curfew`, `gender_policy`, `description`, and `status`. Optional text and curfew fields can be `null`.
+| Method | Endpoint              | Description                 | Success Response |
+| ------ | --------------------- | --------------------------- | ---------------- |
+| GET    | `/api/properties`     | Retrieves the property list | 200              |
+| GET    | `/api/properties/:id` | Retrieves one property      | 200              |
+| POST   | `/api/properties`     | Creates a property          | 201              |
+| PUT    | `/api/properties/:id` | Updates a property          | 200              |
+| DELETE | `/api/properties/:id` | Deletes a property          | 204              |
 
-Validation errors return `400` with an `error`, an `errors` array, and field messages in `fields`. Invalid or missing property IDs return `404`. Server/database errors return generic messages; technical details are logged by the server.
+### Lookup Routes
+
+| Method | Endpoint        | Description                                     |
+| ------ | --------------- | ----------------------------------------------- |
+| GET    | `/api/owners`   | Retrieves owner information for lookup options  |
+| GET    | `/api/campuses` | Retrieves campus information for lookup options |
+
+### API Validation and Error Handling
+
+The API validates incoming property data before performing database operations.
+
+- Invalid property data returns HTTP `400`.
+- Invalid or missing property IDs return HTTP `404`.
+- Missing property records return HTTP `404`.
+- Successful property creation returns HTTP `201`.
+- Successful deletion returns HTTP `204`.
+- Server and database errors return generic error messages while technical details are logged on the server.
+
+## Security Implementation
+
+The project follows the security requirements of the Week 17 and Week 18 activities.
+
+- **Parameterized SQL Queries:** Database queries use PostgreSQL placeholders such as `$1`, `$2`, and `$3` to prevent SQL injection.
+- **Environment Variables:** Database credentials are stored in environment variables instead of being hardcoded in the source code.
+- **Server-Side Validation:** The Express API validates property data even when the frontend has already performed validation.
+- **Positive ID Validation:** Property IDs are checked before being used in database queries.
+- **Generic Error Responses:** Technical database details are not returned directly to the frontend.
+- **Safe React Rendering:** User-provided values are displayed using normal React rendering rather than `dangerouslySetInnerHTML`.
+- **Git Ignore:** Local `.env` files are excluded from Git tracking.
+
+**Authentication note:** The current Week 18 property CRUD API does not implement authentication or role-based authorization. It should not be described as a secured, role-restricted property management service.
 
 ## Local Installation and Running Instructions
 
-Install Node.js 18 or later. Dependencies are managed separately in `client/` and `server/`.
+### Prerequisites
 
-### Start the backend
+Install the following:
 
-```powershell
+- Node.js 18 or later
+- npm
+- Git
+- A Supabase PostgreSQL project with the required schema and data
+
+### 1. Clone the Repository
+
+```bash
+git clone https://github.com/roxanneneri5-cmyk/ParSUan-NestFinder.git
+```
+
+Open the project folder:
+
+```bash
+cd ParSUan-NestFinder/WS1_ParSUan_NestFinder
+```
+
+*If the repository folder structure changes, navigate to the directory containing `client/`, `server/`, and `database/`.*
+
+### 2. Configure and Start the Backend
+
+Open a terminal:
+
+```bash
 cd server
 npm install
-Copy-Item .env.example .env
-# Fill in DATABASE_URL in server/.env before starting.
-npm run dev
 ```
 
-The server’s package scripts also provide `npm start` for `node index.js`. The local API base is `http://localhost:3000`, with routes under `http://localhost:3000/api`.
-
-### Start the frontend
-
-In a second terminal:
+Create the local environment file:
 
 ```powershell
-cd client
-npm install
+Copy-Item .env.example .env
+```
+
+Add your Supabase PostgreSQL connection string to `server/.env`.
+
+Start the backend:
+
+```bash
 npm run dev
 ```
 
-The Vite development server is normally available at `http://localhost:5173/`. The backend’s default `CLIENT_URL` allows this origin.
+The local API runs at:
+
+```text
+http://localhost:3000
+```
+
+### 3. Configure and Start the Frontend
+
+Open a second terminal:
+
+```bash
+cd client
+npm install
+```
+
+If needed, create `client/.env.local` and configure the local API URL:
+
+```env
+VITE_API_URL=http://localhost:3000
+```
+
+Start the frontend:
+
+```bash
+npm run dev
+```
+
+The Vite development server is normally available at:
+
+```text
+http://localhost:5173
+```
+
+The frontend will communicate with the local Express API.
 
 ## Testing Instructions
 
-Run the backend tests from `server/`:
+### Backend Tests
 
-```powershell
-cd server
+Run the backend tests inside the `server/` directory:
+
+```bash
 npm test
 ```
 
-Run the frontend tests and production build from `client/`:
+The backend automated tests include handler tests using a fake database pool. These tests check application logic but are separate from live Supabase integration testing.
 
-```powershell
-cd client
+### Frontend Tests
+
+Run the frontend tests inside the `client/` directory:
+
+```bash
 npm test
+```
+
+### Production Build
+
+Run the production build:
+
+```bash
 npm run build
 ```
 
-Both test scripts use Node’s built-in test runner. The backend handler tests use a fake database pool; they do not prove that SQL has been run successfully against a live Supabase database.
+The build output is generated in the frontend `dist/` directory.
+
+The application was also tested with the deployed Supabase database, including property creation, viewing, updating, and deletion using a temporary test record.
 
 ## Deployment Information
 
-No Vercel configuration file or deployed URL was found in the repository. The Express entry point exports the app and skips starting its own listener when `VERCEL` is set, but that alone does not provide a complete, verified Vercel deployment configuration. Deployment has not been verified.
+The project is deployed using Vercel for both the React frontend and Express backend.
 
-- Frontend URL: **[Not deployed]**
-- API URL: **[Not deployed]**
+### Frontend Deployment
 
-If deployment is configured later, set the backend `CLIENT_URL` to the deployed frontend origin and set the frontend `VITE_API_URL` to the deployed API origin. Do not publish either placeholder as a real URL.
+The React application is hosted at:
 
-## Security Notes
+[https://par-s-uan-nest-finder.vercel.app/](https://par-s-uan-nest-finder.vercel.app/)
 
-- Never commit `.env` files, connection strings, passwords, or other credentials. The root `.gitignore` excludes `.env` and `.env.*` files while allowing `.env.example`.
-- Example environment files may be committed only when they contain placeholders, not real credentials.
-- Property SQL statements use parameterized queries; user input is passed separately from SQL text.
-- The server validates property request bodies and IDs even when the browser has already validated them.
-- API error responses are generic for server/database failures; technical details are logged server-side.
-- The current routes do not include authentication or role-based authorization. Do not expose this CRUD API publicly as a secured, role-restricted service without adding and verifying access controls.
+### Backend Deployment
+
+The Express API is hosted at:
+
+[https://par-s-uan-nest-finder-jhfn.vercel.app/](https://par-s-uan-nest-finder-jhfn.vercel.app/)
+
+### Supabase Database
+
+The backend connects to the Supabase PostgreSQL database through the `pg` package and the `DATABASE_URL` environment variable.
+
+The frontend communicates with the backend using the configured `VITE_API_URL`.
+
+The backend uses `CLIENT_URL` to allow requests from the deployed frontend.
+
+**Deployment note:** Do not publish database connection strings, passwords, or other private environment variable values in this README.
 
 ## Screenshots
 
-Add current screenshots of the React application in the placeholders below. The existing root screenshots show the static prototype and should not be presented as captures of the current React UI.
+Add screenshots of the actual deployed React application in the following locations:
 
-| Screen | Screenshot |
-|---|---|
-| Desktop property list | `[Add current React screenshot]` |
-| Property detail | `[Add current React screenshot]` |
-| Add/edit property form | `[Add current React screenshot]` |
-| Mobile property list (360px or wider) | `[Add current React screenshot]` |
+| Screenshot                     | File                                     |
+| ------------------------------ | ---------------------------------------- |
+| Desktop Properties List        | `screenshots/01-properties.png`          |
+| Property Details               | `screenshots/02-property-details.png`    |
+| Add Property Form              | `screenshots/03-add-property.png`        |
+| Edit Property Form             | `screenshots/04-edit-property.png`       |
+| Delete Confirmation            | `screenshots/05-delete-confirmation.png` |
+| Validation Message             | `screenshots/06-validation.png`          |
+| Mobile Properties View (360px) | `screenshots/07-mobile-properties.png`   |
+
+Use actual screenshots of the current React application, not the old static HTML/CSS prototype.
+
+## Project Scope and Limitations
+
+The current Week 18 implementation focuses on the `properties` table and its CRUD operations.
+
+The following broader platform features are not included in the current Week 18 API implementation:
+
+- Student and owner authentication
+- Room management
+- Roommate matching
+- Favorites
+- Inquiries and rental applications
+- Reviews and review replies
+- Other administrative management modules
+
+These features belong to the broader ParSUan NestFinder database design and should not be presented as completed features of the current CRUD application.
 
 ## Author Information
 
-- **Author(s):** [Add the actual author name(s) or team]
-- **Course / section:** [Add if required for submission]
+- **Project:** ParSUan NestFinder
+- **Course:** Web Systems and Technologies
+- **Program:** Bachelor of Science in Information Technology
+- **Section:** BSIT 3B
+- **Institution:** Partido State University
+- **Academic Year:** 2026–2027, 1st Semester
+
+**Author:**
+Roxanne N. Senita - BSIT 3B
+
+---
+
+*ParSUan NestFinder – A Full-Stack CRUD Web Application developed for the Week 18 Final Project.*
